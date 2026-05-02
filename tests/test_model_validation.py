@@ -4,7 +4,7 @@ import warnings
 import pytest
 
 from tradingagents.llm_clients.base_client import BaseLLMClient
-from tradingagents.llm_clients.model_catalog import get_known_models
+from tradingagents.llm_clients.model_catalog import get_known_models, get_model_options
 from tradingagents.llm_clients.validators import validate_model
 
 
@@ -53,3 +53,26 @@ class ModelValidationTests(unittest.TestCase):
                     client.get_llm()
 
                 self.assertEqual(caught, [])
+
+    def test_gemma4_26b_is_default_ollama_model_for_quick_and_deep_modes(self):
+        for mode in ("quick", "deep"):
+            with self.subTest(mode=mode):
+                display_name, model_id = get_model_options("ollama", mode)[0]
+
+                self.assertIn("Gemma 4 26B", display_name)
+                self.assertEqual(model_id, "gemma4:26b")
+
+    def test_gemma4_31b_is_available_as_second_ollama_choice(self):
+        for mode in ("quick", "deep"):
+            with self.subTest(mode=mode):
+                display_name, model_id = get_model_options("ollama", mode)[1]
+
+                self.assertIn("Gemma 4 31B", display_name)
+                self.assertEqual(model_id, "gemma4:31b")
+
+    def test_glm_5_1_is_available_for_quick_and_deep_modes(self):
+        for mode in ("quick", "deep"):
+            with self.subTest(mode=mode):
+                options = get_model_options("glm", mode)
+
+                self.assertIn(("GLM-5.1", "glm-5.1"), options)

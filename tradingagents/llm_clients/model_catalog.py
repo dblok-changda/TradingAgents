@@ -89,6 +89,7 @@ MODEL_OPTIONS: ProviderModeOptions = {
     },
     "glm": {
         "quick": [
+            ("GLM-5.1", "glm-5.1"),
             ("GLM-4.7", "glm-4.7"),
             ("GLM-5", "glm-5"),
             ("Custom model ID", "custom"),
@@ -102,11 +103,15 @@ MODEL_OPTIONS: ProviderModeOptions = {
     # OpenRouter: fetched dynamically. Azure: any deployed model name.
     "ollama": {
         "quick": [
+            ("Gemma 4 26B (local)", "gemma4:26b"),
+            ("Gemma 4 31B (local)", "gemma4:31b"),
             ("Qwen3:latest (8B, local)", "qwen3:latest"),
             ("GPT-OSS:latest (20B, local)", "gpt-oss:latest"),
             ("GLM-4.7-Flash:latest (30B, local)", "glm-4.7-flash:latest"),
         ],
         "deep": [
+            ("Gemma 4 26B (local)", "gemma4:26b"),
+            ("Gemma 4 31B (local)", "gemma4:31b"),
             ("GLM-4.7-Flash:latest (30B, local)", "glm-4.7-flash:latest"),
             ("GPT-OSS:latest (20B, local)", "gpt-oss:latest"),
             ("Qwen3:latest (8B, local)", "qwen3:latest"),
